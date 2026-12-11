@@ -1,5 +1,7 @@
 # raxcache
 
+![The raxcache home page: recently archived repositories, activity, and repositories saved from deletion](docs/screenshot.png)
+
 A shared archive for public GitHub repositories. Visitors can search, browse, and add repositories they have permission to archive and share. Each snapshot includes repository details, default-branch files, the three most recent GitHub releases, their release notes, source ZIPs, and up to 30 uploaded assets by default.
 
 ## Run locally
