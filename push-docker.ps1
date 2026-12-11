@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $true)]
     # [ValidatePattern('^[a-z0-9]+(?:[._-][a-z0-9]+)*/[a-z0-9]+(?:[._-][a-z0-9]+)*$')]
-    # [string]$repo = 'meskis45410/raxcache',
+    # [string]$repo = 'christian45410/raxcache',
 
     [ValidatePattern('^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$')]
     [string]$tag = 'latest',
@@ -11,7 +11,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
-$repo = 'meskis45410/raxcache'
+$repo = 'christian45410/raxcache'
 $image = "${repo}:${tag}"
 
 
