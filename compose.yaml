@@ -1,0 +1,13 @@
+services:
+  raxcache:
+    image: raxcache:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
+    environment:
+      PORT: "${PORT:-3000}"
+    volumes:
+      - type: bind
+        source: ${CACHE_LOCATION:-./cache-docker}
+        target: /data

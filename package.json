@@ -1,0 +1,26 @@
+{
+  "name": "raxcache",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local, offline-friendly cache for public GitHub repositories.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dompurify": "^3.2.6",
+    "esbuild": "^0.25.0",
+    "hast-util-to-html": "^9.0.6",
+    "marked": "^15.0.12",
+    "marked-highlight": "^2.2.4",
+    "prism-themes": "^1.9.0",
+    "refractor": "^5.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

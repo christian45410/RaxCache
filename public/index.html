@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>Raxcache — PUBLIC REPO ARCHIVE</title>
+  <!--ssr-head-->
+  <link rel="icon" type="image/png" href="/logo.png?v=3">
+  <link rel="stylesheet" href="/styles.css?v=21">
+  <link rel="stylesheet" href="/vendor/highlight.css">
+  <script src="/vendor/highlight.js" defer></script>
+  <script src="/vendor/marked.js" defer></script>
+  <script src="/vendor/marked-highlight.js" defer></script>
+  <script src="/vendor/purify.js" defer></script>
+  <script src="/app.js?v=19" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark"><img class="brand-icon" src="/logo.png?v=3" alt="" width="50" height="50"></span>
+        <span>rax<span class="brand-light">cache</span><small>EVERY REPO GETS A ROCK TO HIDE UNDER</small></span>
+      </a>
+      <form id="search-form" class="search-form" action="/explore" role="search">
+        <label class="sr-only" for="repo-search">Search repositories</label>
+        <input id="repo-search" name="q" type="search" placeholder="Search archived repositories..." autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="/" data-nav="home">Home</a>
+        <a href="/explore" data-nav="explore">Explore</a>
+      </nav>
+    </header>
+    <main>
+      <div class="content">
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+        <!--ssr-body-->
+        <div id="home-view">
+        <section class="intro">
+          <!-- <div class="eyebrow"><span class="spark">✳</span> PUBLIC REPO ARCHIVE</div> -->
+          <h1>raxcache</h1>
+          <p>Explore archived public GitHub repositories, or add one to the shared collection.</p>
+          <div class="hero-actions">
+            <a class="explore-link" href="/explore">Explore repositories <span>→</span></a>
+            <button type="button" class="random-link" id="random-repo" hidden>Random repository <span aria-hidden="true">⤨</span></button>
+          </div>
+        </section>
+        <section class="add-card" aria-label="Add a repository">
+          <div class="add-icon">↗</div>
+          <div class="add-copy"><strong>Cache a repository</strong><span>Add a public GitHub repository.</span></div>
+          <form id="cache-form">
+            <div class="form-entry">
+              <label class="sr-only" for="repo-url">GitHub repository URL</label>
+              <input id="repo-url" type="text" inputmode="url" required spellcheck="false" placeholder="https://github.com/owner/repository" autocomplete="url">
+              <button type="submit" id="cache-button">Add to archive <span>↗</span></button>
+            </div>
+            <div class="form-options">
+              <label><input type="checkbox" id="opt-full-history"> Full Git history</label>
+              <label><input type="checkbox" id="opt-all-refs"> Other branches and tags</label>
+            </div>
+            <div class="url-hint" id="url-hint" aria-live="polite"></div>
+          </form>
+        </section>
+        <ol class="how-steps" aria-label="How it works">
+          <li><span>1</span>Paste a GitHub link</li>
+          <li><span>2</span>Code, releases and wiki are snapshotted</li>
+          <li><span>3</span>It stays browsable, even if GitHub removes it</li>
+        </ol>
+        <div class="home-grid" id="home-grid" hidden>
+          <section class="home-panel home-recent" aria-labelledby="home-recent-title">
+            <div class="home-section-head"><h2 id="home-recent-title">Recently archived</h2><a href="/explore">View all →</a></div>
+            <div id="home-recent" class="recent-list"></div>
+            <div id="home-languages" class="language-chips" aria-label="Browse by language"></div>
+          </section>
+          <section class="home-panel home-activity" aria-labelledby="home-activity-title">
+            <div class="home-section-head"><h2 id="home-activity-title">Activity</h2><a href="/feed.xml">RSS</a></div>
+            <ol id="home-activity" class="activity-list"></ol>
+          </section>
+        </div>
+        <section class="home-panel home-saved" id="home-saved" aria-labelledby="home-saved-title" hidden>
+          <div class="home-section-head"><h2 id="home-saved-title"><span class="saved-dot" aria-hidden="true"></span>Saved from deletion</h2><a href="/explore?status=removed">See all →</a></div>
+          <p class="muted home-saved-note">Gone from GitHub, still here.</p>
+          <div id="home-saved-list" class="saved-list"></div>
+        </section>
+        </div>
+        <section id="explore-view" hidden>
+          <div class="explore-heading">
+            <div><div class="eyebrow"><span class="spark">✳</span> PUBLIC REPO ARCHIVE</div><h1>Explore repositories</h1><p>Search and browse the shared archive.</p></div>
+            <div class="sort-control"><label for="repo-sort">Sort by</label>
+              <select id="repo-sort">
+                <option value="updated">Recently updated on GitHub</option>
+                <option value="name">Name</option>
+                <option value="stars">Most stars</option>
+              </select>
+            </div>
+          </div>
+          <div class="explore-tools">
+            <div class="mode-switch" role="tablist" aria-label="Search mode"><button type="button" class="mode active" data-mode="repos" role="tab" aria-selected="true">Repositories</button><button type="button" class="mode" data-mode="code" role="tab" aria-selected="false">Code</button></div>
+            <div class="explore-filters" id="repo-filters">
+              <label class="sr-only" for="filter-language">Language</label><select id="filter-language"><option value="">All languages</option></select>
+              <label class="sr-only" for="filter-status">Status</label><select id="filter-status"><option value="">Any status</option><option value="removed">Removed from GitHub</option><option value="available">Still on GitHub</option><option value="releases">Has releases</option><option value="wiki">Has a wiki</option><option value="issues">Has issues cached</option></select>
+            </div>
+            <form id="code-search-form" class="code-search-all" role="search" hidden><label class="sr-only" for="code-search-input">Search code in every archived repository</label><input id="code-search-input" type="search" minlength="2" maxlength="200" placeholder="Search code in every archived repository…" autocomplete="off"><button type="submit" class="secondary-button">Search code</button></form>
+          </div>
+          <div class="results-heading"><span id="repo-count" aria-live="polite"></span><span class="results-tools"><span id="results-note">GitHub details reflect the last successful check</span><label class="per-page" for="repo-per-page">Show <select id="repo-per-page"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="40">40</option><option value="50">50</option></select> per page</label></span></div>
+          <div id="repo-list" class="repo-list" aria-live="polite"></div>
+          <div id="code-results" class="code-results" aria-live="polite" hidden></div>
+        </section>
+        <section id="legal-view" class="legal-view" hidden>
+          <div class="eyebrow"><span class="spark">✳</span> RAXCACHE</div>
+          <h1>Legal notice</h1>
+          <h2>GitHub trademark and affiliation</h2>
+          <p>GitHub is a registered trademark of GitHub, Inc. Raxcache is independently operated and is not owned by, affiliated with, endorsed by, or sponsored by GitHub, Inc.</p>
+          <h2>Removal requests</h2>
+          <p>Raxcache stores copies of public repositories that visitors submit. If you own a repository or its content and want it removed, send a request below. Requests are reviewed by the archive operator; removed repositories stop being served.</p>
+          <form id="takedown-form" class="takedown-form">
+            <label for="takedown-repo">Repository</label>
+            <input id="takedown-repo" required maxlength="300" placeholder="owner/repository or archive URL">
+            <label for="takedown-reason">Reason</label>
+            <textarea id="takedown-reason" required maxlength="4000" rows="5" placeholder="Explain why it should be removed, for example a copyright claim, and your relationship to the content."></textarea>
+            <label for="takedown-contact">How to reach you (optional)</label>
+            <input id="takedown-contact" maxlength="300" placeholder="Email address or other contact">
+            <button type="submit" class="secondary-button">Send removal request</button>
+          </form>
+        </section>
+        <section id="admin-view" class="admin-view" hidden></section>
+        <section id="workspace" hidden>
+          <div id="repository">
+            <div class="section-heading"><span>REPOSITORY SNAPSHOT</span><span id="cached-date"></span></div>
+            <div class="repo-header">
+              <div><div class="repo-kicker"><span class="repo-symbol">▣</span> <span id="repo-owner"></span> <span class="slash">/</span></div><h2 id="repo-name"></h2><p id="repo-description"></p></div>
+              <button id="refresh-button" class="secondary-button">↻ &nbsp; Check now</button>
+            </div>
+            <div class="repo-meta" id="repo-meta"></div>
+            <div id="removed-banner" class="notice error removed-banner" role="status" hidden></div>
+            <div class="snapshot-bar">
+              <div id="check-status" class="check-status" role="status">Checks run daily while the app is running.</div>
+              <label for="snapshot-select">Snapshot</label>
+              <select id="snapshot-select" aria-label="Snapshot"></select>
+            </div>
+            <div class="integrity-bar">
+              <div id="integrity-status" role="status">Loading SHA-256 check status…</div>
+              <small>Checks cached files and release downloads against a local manifest, not GitHub or maintainer signatures.</small>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Repository sections">
+              <button class="tab active" role="tab" aria-selected="true" data-tab="overview" data-icon="book">Overview</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="files" data-icon="code">Code</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="issues" data-icon="issue-open" hidden>Issues <span id="issue-count" class="tab-count"></span></button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="pulls" data-icon="pr" hidden>Pull requests <span id="pull-count" class="tab-count"></span></button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="commits" data-icon="commit">Commits</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="releases" data-icon="tag">Releases <span id="release-count" class="tab-count"></span></button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="wiki" data-icon="wiki" hidden>Wiki</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="compare" data-icon="compare">Compare</button>
+            </div>
+            <div id="panel-overview" class="panel"></div>
+            <div id="panel-files" class="panel" hidden></div>
+            <div id="panel-commits" class="panel" hidden></div>
+            <div id="panel-releases" class="panel" hidden></div>
+            <div id="panel-compare" class="panel" hidden></div>
+            <div id="panel-wiki" class="panel" hidden></div>
+            <div id="panel-issues" class="panel" hidden></div>
+          </div>
+        </section>
+        <footer>PRESERVED BY THE RAX <span>✳</span> <a class="legal-link" href="/legal">LEGAL &amp; REMOVALS</a><span>✳</span><a class="feed-link" href="/feed.xml" title="Archive updates feed">RSS</a><span>✳</span>V2.19</footer>
+      </div>
+    </main>
+  </div>
+  <div id="finder" class="finder" role="dialog" aria-label="Go to file" hidden>
+    <div class="finder-box">
+      <input id="finder-input" type="text" placeholder="Go to file…" autocomplete="off" aria-label="File name">
+      <div id="finder-results" class="finder-results" role="listbox"></div>
+      <div class="finder-hint">↑↓ to move · Enter to open · Esc to close</div>
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
