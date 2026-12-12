@@ -2,6 +2,7 @@ cache/
 cache-docker/
 cache-docker-public/
 node_modules/
+test/
 .env
 .env.*
 !.env.example

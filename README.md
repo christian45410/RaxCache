@@ -203,8 +203,6 @@ The admin panel's **Activity** section lists checks that are running or finished
 | `archiver.js` | Checks, snapshots, background jobs, the scheduler and notifications |
 | `auth.js`, `pages.js`, `util.js` | Admin sessions, server-rendered pages, shared helpers |
 
-Run focused tests with `npm test`.
-
 ## License
 
 raxcache is released under the [MIT License](LICENSE).
