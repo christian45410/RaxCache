@@ -1,3 +1,6 @@
+[![Downloads](https://img.shields.io/github/downloads/christian45410/RaxCache/total)](https://github.com/christian45410/RaxCache/releases)
+[![Latest release](https://img.shields.io/github/v/release/christian45410/RaxCache)](https://github.com/christian45410/RaxCache/releases/latest)
+
 # raxcache
 
 ![The raxcache home page: recently archived repositories, activity, and repositories saved from deletion](docs/screenshot.png)
