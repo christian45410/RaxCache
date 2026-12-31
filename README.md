@@ -2,8 +2,8 @@
 
 ![The raxcache home page: recently archived repositories, activity, and repositories saved from deletion](docs/screenshot.png)
 
-[![Downloads](https://img.shields.io/github/downloads/christian45410/RaxCache/total)](https://github.com/christian45410/RaxCache/releases)
-[![Latest release](https://img.shields.io/github/v/release/christian45410/RaxCache)](https://github.com/christian45410/RaxCache/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Lunar-Beam/RaxCache/total)](https://github.com/Lunar-Beam/RaxCache/releases)
+[![Latest release](https://img.shields.io/github/v/release/Lunar-Beam/RaxCache)](https://github.com/Lunar-Beam/RaxCache/releases/latest)
 
 A shared archive for public GitHub repositories. Visitors can search, browse, and add repositories they have permission to archive and share. Each snapshot includes repository details, default-branch files, the three most recent GitHub releases, their release notes, source ZIPs, and up to 30 uploaded assets by default.
 
